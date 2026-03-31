@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart - Diameant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="../Index.html" class="nav-logo">DIA<span>◆</span>MEANT</a>
+    <ul class="nav-links">
+      <li><a href="../Index.html">Home</a></li>
+      <li><a href="store.html">Store</a></li>
+      <li id="navProfileMount" class="nav-profile-wrap"></li>
+      <li class="nav-cart-wrap"><a href="cart.html" class="nav-cart-btn">Cart <span class="cart-icon">↗</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="section">
+    <div class="container">
+      <p class="section-label">Your Cart</p>
+      <h1 class="page-title">Items in Cart</h1>
+      <p class="store-subtitle" style="margin-top:10px">Static board for now. Backend sync and checkout flow can be connected next.</p>
+
+      <div class="cart-shell" style="margin-top:30px">
+        <section class="cart-board">
+          <div id="cartItems" class="cart-items"></div>
+        </section>
+
+        <aside class="cart-summary">
+          <p class="section-label">Summary</p>
+          <p class="cart-text" style="margin-bottom:8px">Total Items</p>
+          <h2 class="page-title" style="font-size:34px" id="cartCount">0</h2>
+          <p class="cart-text" style="margin-top:14px">Total Price</p>
+          <h2 class="page-title" style="font-size:28px" id="cartTotalPrice">₹ 0</h2>
+          <p class="cart-text" style="margin-top:14px">Final pricing and order APIs will be added in backend integration.</p>
+          <button class="secondary-btn" style="margin-top:24px" onclick="placeOrder()">Checkout</button>
+          <button class="secondary-btn" style="margin-top:24px" onclick="clearCart()">Clear Cart</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <span class="footer-copy">© 2026 Diameant. All rights reserved.</span>
+        <span class="footer-origin">Built minimal. Ready for backend.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../products.js"></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

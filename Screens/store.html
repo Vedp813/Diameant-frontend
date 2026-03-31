@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store - Diameant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="../Index.html" class="nav-logo">DIA<span>◆</span>MEANT</a>
+    <ul class="nav-links">
+      <li><a href="../Index.html">Home</a></li>
+      <li><a href="store.html">Store</a></li>
+      <li id="navProfileMount" class="nav-profile-wrap"></li>
+      <li class="nav-cart-wrap"><a href="cart.html" class="nav-cart-btn">Cart <span class="cart-icon">↗</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="section">
+    <div class="store-shell">
+      <p class="section-label">The Collection</p>
+      <h1 class="page-title">Each Piece, A Bond.</h1>
+      <p class="store-subtitle" style="margin-top:10px">Real diamonds. Honest origins. Priced for the sentiment, not the status.</p>
+
+      <h2 class="detail-heading" style="margin-top:34px">Pendants</h2>
+      <div class="product-grid">
+        <article class="product-card reveal" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=core-of-the-bloom'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=core-of-the-bloom';}">
+          <img class="product-image" src="../assets/heart/Heart.png" alt="Core of the Bloom pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+          <h3 class="product-name">Core of the Bloom</h3>
+          <p class="product-desc">A floating red petal heart pendant with a raw, industrial-grade natural diamond at its center. Laboratory certified.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 2,490</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('Core of the Bloom')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=core-of-the-bloom" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal reveal-delay-1" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=the-carbon-thread'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=the-carbon-thread';}">
+          <img class="product-image" src="../assets/Circle/IMG_8898.png" alt="The Carbon Thread pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+            <h3 class="product-name">Orbital Core</h3>
+            <p class="product-desc">A raw natural diamond suspended inside a clear observation sphere with a rugged stainless steel chain.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 1,490</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <button class="product-buy" onclick="event.stopPropagation();addToCart('Orbital Core Sphere Pendant')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=the-carbon-thread" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal reveal-delay-2" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=specimen-capsule'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=specimen-capsule';}">
+          <img class="product-image" src="../assets/Bottle/IMG_8892.png" alt="Specimen Capsule pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+          <h3 class="product-name">Bond-in-a-Bottle</h3>
+          <p class="product-desc">A raw certified diamond preserved in a sealed vial with indigo or cerise botanical accents and stainless steel chain.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 1,690</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('Bond-in-a-Bottle Capsule')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=specimen-capsule" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal reveal-delay-3" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=diamond-frame-rhombus'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=diamond-frame-rhombus';}">
+          <img class="product-image" src="../assets/IMG_8896.png" alt="Diamond-Frame Rhombus pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+          <h3 class="product-name">Core-in-a-Frame</h3>
+          <p class="product-desc">A raw certified diamond centered in a reinforced rhombus frame with yellow preserved wildflower accents.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 1,990</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('Core-in-a-Frame Rhombus Pendant')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=diamond-frame-rhombus" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=foundry-organic-pendant'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=foundry-organic-pendant';}">
+          <img class="product-image" src="../assets/IMG_8895.png" alt="Foundry Organic pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+          <h3 class="product-name">Foundry</h3>
+          <p class="product-desc">A raw certified diamond set in an open-curve teardrop frame with yellow preserved botanicals.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 1,890</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('Foundry Organic Pendant')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=foundry-organic-pendant" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card reveal reveal-delay-1" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=root-to-rise-vertical-pendant'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=root-to-rise-vertical-pendant';}">
+          <img class="product-image" src="../assets/IMG_8894.png" alt="Root-to-Rise Vertical Pendant" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">Pendant</p>
+          <h3 class="product-name">Root-to-Rise</h3>
+          <p class="product-desc">A vertical industrial pendant with a raw certified diamond at the base of a preserved tree silhouette.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 2,090</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('Root-to-Rise Vertical Pendant')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=root-to-rise-vertical-pendant" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="detail-heading" style="margin-top:34px">Raw Stone</h2>
+      <div class="product-grid">
+        <article class="product-card reveal" role="link" tabindex="0" onclick="window.location.href='product-details.html?slug=the-raw-stone'" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href='product-details.html?slug=the-raw-stone';}">
+          <img class="product-image" src="../assets/Diamond/IMG_8901.png" alt="The Raw Stone" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%221200%22 viewBox=%220 0 1200 1200%22%3E%3Crect width=%221200%22 height=%221200%22 fill=%22%231a1511%22/%3E%3Ctext x=%22600%22 y=%22620%22 fill=%22%23f3e8cf%22 font-size=%2246%22 text-anchor=%22middle%22 font-family=%22Georgia%22%3EDiameant Product%3C/text%3E%3C/svg%3E'" />
+          <p class="product-tag">The Signature</p>
+          <h3 class="product-name">The Raw Stone</h3>
+          <p class="product-desc">An unpolished, untreated industrial-grade diamond. No setting. No pretense.</p>
+          <div class="product-footer">
+            <span class="product-price">₹ 490</span>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="product-buy" onclick="event.stopPropagation();addToCart('The Raw Stone')">Add to Cart</button>
+              <a class="secondary-btn" href="product-details.html?slug=the-raw-stone" onclick="event.stopPropagation()">Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <span class="footer-logo">DIA◆MEANT</span>
+          <p class="footer-tagline">Raw diamonds. Honest meaning. Built to carry emotion, not markup.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Contact</div>
+          <ul>
+            <li><a href="#">hello@diameant.in</a></li>
+            <li><a href="#">Surat, Gujarat</a></li>
+            <li><a href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2026 Diameant. All rights reserved.</span>
+        <span class="footer-origin">From pressure into something that lasts.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../products.js"></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

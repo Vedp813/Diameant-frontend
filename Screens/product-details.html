@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details - Diameant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="mainNav">
+    <a href="../Index.html" class="nav-logo">DIA<span>◆</span>MEANT</a>
+    <ul class="nav-links">
+      <li><a href="../Index.html">Home</a></li>
+      <li><a href="store.html">Store</a></li>
+      <li id="navProfileMount" class="nav-profile-wrap"></li>
+      <li class="nav-cart-wrap"><a href="cart.html" class="nav-cart-btn">Cart <span class="cart-icon">↗</span></a></li>
+    </ul>
+  </nav>
+
+  <main class="section">
+    <div class="container" id="productDetailsRoot"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <span class="footer-copy">© 2026 Diameant. All rights reserved.</span>
+        <span class="footer-origin">Every piece has a story worth keeping.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../products.js"></script>
+  <script src="../main.js" defer></script>
+</body>
+</html>

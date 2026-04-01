@@ -343,15 +343,15 @@ function resolveAssetPath(path) {
   if (!path || /^https?:\/\//.test(path) || path.startsWith("data:") || path.startsWith("/")) {
     return path;
   }
-  return window.location.pathname.includes("/Screens/") ? "../" + path : path;
+  return "/" + path;
 }
 
 function getCartPagePath() {
-  return window.location.pathname.includes("/Screens/") ? "cart.html" : "Screens/cart.html";
+  return "/cart";
 }
 
 function getStorePagePath() {
-  return window.location.pathname.includes("/Screens/") ? "store.html" : "Screens/store.html";
+  return "/store";
 }
 
 function getFallbackProductImage(productName) {
@@ -421,7 +421,9 @@ function renderProductDetails() {
   }
 
   const params = new URLSearchParams(window.location.search);
-  const slug = params.get("slug") || "core-of-the-bloom";
+  const pathParts = window.location.pathname.split("/").filter(Boolean);
+  const pathSlug = pathParts[0] === "store" && pathParts[1] ? decodeURIComponent(pathParts[1]) : "";
+  const slug = params.get("slug") || pathSlug || "core-of-the-bloom";
   const product = getProductBySlug(slug);
   const productImages = Array.isArray(product.images)
     ? product.images.filter(Boolean).map(resolveAssetPath)

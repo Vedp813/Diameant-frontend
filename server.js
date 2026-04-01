@@ -19,6 +19,20 @@ const MIME = {
   ".ico": "image/x-icon"
 };
 
+const STATIC_ROUTES = {
+  "/": "Index.html",
+  "/home": "Index.html",
+  "/store": "Screens/store.html",
+  "/store/": "Screens/store.html",
+  "/cart": "Screens/cart.html",
+  "/cart/": "Screens/cart.html",
+  "/myorders": "Screens/my-orders.html",
+  "/myorders/": "Screens/my-orders.html",
+  "/my-orders": "Screens/my-orders.html",
+  "/my-orders/": "Screens/my-orders.html",
+  "/login": "Screens/login.html"
+};
+
 function safeResolve(urlPath) {
   const cleaned = decodeURIComponent((urlPath || "/").split("?")[0]);
   const normalized = path.normalize(cleaned).replace(/^([.][.][/\\])+/, "");
@@ -41,10 +55,21 @@ function sendFile(filePath, res) {
 }
 
 const server = http.createServer((req, res) => {
-  let requested = req.url || "/";
+  const requested = req.url || "/";
+  const pathname = decodeURIComponent(requested.split("?")[0] || "/");
 
-  if (requested === "/") {
-    sendFile(path.join(ROOT, "Index.html"), res);
+  if (STATIC_ROUTES[pathname]) {
+    sendFile(path.join(ROOT, STATIC_ROUTES[pathname]), res);
+    return;
+  }
+
+  if (pathname.startsWith("/store/") && pathname !== "/store/") {
+    sendFile(path.join(ROOT, "Screens/product-details.html"), res);
+    return;
+  }
+
+  if (pathname === "/product-details" || pathname === "/Screens/product-details.html") {
+    sendFile(path.join(ROOT, "Screens/product-details.html"), res);
     return;
   }
 

@@ -39,11 +39,23 @@ function isScreensPage() {
 }
 
 function getScreenPath(fileName) {
-  return isScreensPage() ? fileName : "Screens/" + fileName;
+  if (fileName === "my-orders.html") {
+    return "/myorders";
+  }
+  if (fileName === "store.html") {
+    return "/store";
+  }
+  if (fileName === "cart.html") {
+    return "/cart";
+  }
+  if (fileName === "login.html") {
+    return "/login";
+  }
+  return "/";
 }
 
 function getHomePath() {
-  return isScreensPage() ? "../Index.html" : "Index.html";
+  return "/";
 }
 
 function mapOrderFromApi(order, lookupEmail) {

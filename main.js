@@ -47,9 +47,13 @@ function getHomePath() {
 }
 
 function mapOrderFromApi(order, lookupEmail) {
-  const product = getProductById(order.product_id);
+  const product = getProductById(order.product_id) || getProductByName(order.order_name || "");
   const orderName = order.order_name || (product ? product.name : "Diameant Order Item");
   const quantity = order.quantity && Number(order.quantity) > 0 ? Number(order.quantity) : 1;
+  const image =
+    product && Array.isArray(product.images) && product.images.length
+      ? resolveAssetPath(product.images[0])
+      : getFallbackProductImage(orderName);
 
   return {
     id: order.order_id || order.id || "Order",
@@ -62,7 +66,8 @@ function mapOrderFromApi(order, lookupEmail) {
       {
         name: orderName,
         quantity: quantity,
-        status: order.status || "Placed"
+        status: order.status || "Placed",
+        image: image
       }
     ]
   };
@@ -152,17 +157,13 @@ async function loginFromCheckoutPopup() {
     return;
   }
 
-  saveCurrentUser({
+  closeCheckoutLoginPopup();
+  showToast("Finalizing order...");
+  await placeOrder({
     name: name,
     email: email,
-    phone: phone,
-    provider: "checkout"
+    phone: phone
   });
-
-  closeCheckoutLoginPopup();
-  renderNavProfile();
-  showToast("Details saved. Finalizing order...");
-  await placeOrder();
 }
 
 function openCheckoutLoginPopup() {
@@ -216,6 +217,45 @@ function renderAuthStatus() {
   }
 
   status.textContent = "Logged in as " + user.name + " (" + user.email + ")";
+}
+
+function setupMobileNav() {
+  const nav = document.getElementById("mainNav");
+  const toggle = document.getElementById("navToggle");
+  const menu = document.getElementById("navMenu");
+  if (!nav || !toggle || !menu) {
+    return;
+  }
+
+  const closeMenu = () => {
+    nav.classList.remove("menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("menu-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  menu.querySelectorAll("a, button").forEach((item) => {
+    item.addEventListener("click", () => {
+      if (window.matchMedia("(max-width: 980px)").matches) {
+        closeMenu();
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (!window.matchMedia("(max-width: 980px)").matches) {
+      closeMenu();
+    }
+  });
 }
 
 (function () {
@@ -553,34 +593,45 @@ function renderCartBoard() {
   }
 
   root.innerHTML = items
-    .map(
-      (item, index) =>
+    .map((item, index) => {
+      const product = getProductByName(item.name);
+      const image =
+        product && Array.isArray(product.images) && product.images.length
+          ? resolveAssetPath(product.images[0])
+          : getFallbackProductImage(item.name);
+
+      return (
         '<div class="cart-item">' +
+        '<div class="cart-item-main">' +
+        '<img class="cart-item-image" src="' + image + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=\'' + getFallbackProductImage(item.name) + '\'" />' +
         '<div>' +
         '<div class="cart-item-title">' + item.name + "</div>" +
         '<div class="cart-item-meta">Item ' + (index + 1) + "</div>" +
+        "</div>" +
         "</div>" +
         '<div class="cart-item-actions">' +
         '<div class="cart-text">Qty: ' + item.quantity + "</div>" +
         '<button class="cart-remove-btn" type="button" onclick="removeCartItem(' + index + ')">Remove</button>' +
         "</div>" +
         "</div>"
-    )
+      );
+    })
     .join("");
 }
 
-async function placeOrder() {
-  const user = getCurrentUser();
-  if (!user) {
-    openCheckoutLoginPopup();
-    return;
-  }
-
+async function placeOrder(userDetails) {
   const items = getCartItems();
   if (!items.length) {
     showToast("Your cart is empty");
     return;
   }
+
+  if (!userDetails) {
+    openCheckoutLoginPopup();
+    return;
+  }
+
+  const user = userDetails;
 
   try {
     const createdOrders = [];
@@ -682,7 +733,14 @@ async function renderMyOrders() {
     filteredOrders
       .map((order) => {
         const lines = order.items
-          .map((item) => '<li>' + item.name + ' x ' + item.quantity + ' <span class="order-item-status">' + (item.status || order.status) + "</span></li>")
+          .map(
+            (item) =>
+              '<li class="order-item-row">' +
+              '<img class="order-item-image" src="' + (item.image || getFallbackProductImage(item.name)) + '" alt="' + item.name + '" onerror="this.onerror=null;this.src=\'' + getFallbackProductImage(item.name) + '\'" />' +
+              '<span class="order-item-name">' + item.name + " x " + item.quantity + '</span>' +
+              '<span class="order-item-status">' + (item.status || order.status) + "</span>" +
+              "</li>"
+          )
           .join("");
 
         return (
@@ -702,6 +760,7 @@ async function renderMyOrders() {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
+  setupMobileNav();
   renderNavProfile();
   renderCartBoard();
   renderProductDetails();

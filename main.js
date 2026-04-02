@@ -1,29 +1,11 @@
 (function () {
   const cursor = document.getElementById("cursor");
   const ring = document.getElementById("cursorRing");
-
-  if (cursor && ring && window.matchMedia("(pointer:fine)").matches) {
-    let mx = 0;
-    let my = 0;
-    let rx = 0;
-    let ry = 0;
-
-    document.addEventListener("mousemove", (event) => {
-      mx = event.clientX;
-      my = event.clientY;
-      cursor.style.left = mx - 3 + "px";
-      cursor.style.top = my - 3 + "px";
-    });
-
-    const animateRing = () => {
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.left = rx + "px";
-      ring.style.top = ry + "px";
-      requestAnimationFrame(animateRing);
-    };
-
-    animateRing();
+  if (cursor) {
+    cursor.style.display = "none";
+  }
+  if (ring) {
+    ring.style.display = "none";
   }
 })();
 
@@ -56,6 +38,13 @@ function getScreenPath(fileName) {
 
 function getHomePath() {
   return "/";
+}
+
+function formatCartTotalPrice(totalUsd, totalEur) {
+  if (typeof window.formatDualPrice === "function") {
+    return window.formatDualPrice(totalUsd, totalEur);
+  }
+  return "$" + String(totalUsd) + " / €" + String(totalEur);
 }
 
 function mapOrderFromApi(order, lookupEmail) {
@@ -584,22 +573,32 @@ function renderCartBoard() {
 
   const items = getCartItems();
   const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce((sum, item) => {
-    const product = getProductByName(item.name);
-    const unitPrice = product && Number(product.price) ? Number(product.price) : 0;
-    return sum + unitPrice * item.quantity;
-  }, 0);
+  const totals = items.reduce(
+    (sum, item) => {
+      const product = getProductByName(item.name);
+      const quantity = Number(item.quantity) || 0;
+      const unitPrices =
+        product && typeof window.getProductUnitPrices === "function"
+          ? window.getProductUnitPrices(product)
+          : { usd: 0, eur: 0 };
+      return {
+        usd: sum.usd + unitPrices.usd * quantity,
+        eur: sum.eur + unitPrices.eur * quantity,
+      };
+    },
+    { usd: 0, eur: 0 }
+  );
   if (count) {
     count.textContent = String(totalQuantity);
   }
   if (total) {
-    total.textContent = "₹ " + totalPrice.toLocaleString("en-IN");
+    total.textContent = formatCartTotalPrice(totals.usd, totals.eur);
   }
 
   if (!items.length) {
     root.innerHTML = '<div class="cart-empty">Your cart is empty. Start with a piece from the Collection.</div>';
     if (total) {
-      total.textContent = "₹ 0";
+      total.textContent = formatCartTotalPrice(0, 0);
     }
     return;
   }
@@ -771,6 +770,22 @@ async function renderMyOrders() {
       .join("");
 }
 
+function preloadVisiblePageImages() {
+  const imagePaths = Array.from(document.querySelectorAll("img[src]"))
+    .map((image) => image.getAttribute("src"))
+    .filter(Boolean)
+    .map((src) => {
+      if (/^https?:\/\//.test(src) || src.startsWith("data:")) {
+        return src;
+      }
+      return new URL(src, window.location.href).href;
+    });
+
+  if (typeof window.preloadProductImages === "function") {
+    window.preloadProductImages(imagePaths);
+  }
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   setupMobileNav();
   renderNavProfile();
@@ -778,4 +793,5 @@ window.addEventListener("DOMContentLoaded", () => {
   renderProductDetails();
   renderMyOrders();
   renderAuthStatus();
+  preloadVisiblePageImages();
 });

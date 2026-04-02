@@ -29,7 +29,7 @@ body {
   font-family: "Jost", sans-serif;
   font-weight: 300;
   overflow-x: hidden;
-  cursor: none;
+  cursor: auto;
 }
 
 img,
@@ -52,7 +52,7 @@ body::after {
 
 a,
 button {
-  cursor: none;
+  cursor: pointer;
 }
 
 button,
@@ -65,25 +65,11 @@ button,
 }
 
 .cursor {
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: difference;
+  display: none;
 }
 
 .cursor-ring {
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(201, 169, 110, 0.4);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
+  display: none;
 }
 
 #mainNav {

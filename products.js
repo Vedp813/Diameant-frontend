@@ -6,11 +6,11 @@ const PRODUCT_CATALOG = [
     slug: "core-of-the-bloom",
     name: "Core of the Bloom",
     brand: "Diameant",
-    price: 2490,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: [
-      "assets/heart/Heart.png",
-      "assets/heart/Heart-2.png",
+      "assets/Heart/Heart.png",
+      "assets/Heart/Heart-2.png",
     ],
     topHighlights: [
       "Brand: Diameant",
@@ -50,8 +50,8 @@ const PRODUCT_CATALOG = [
     name: "Orbital Core",
     aliases: ["The Carbon Thread", "Orbital Core", "Orbital Core Sphere Pendant"],
     brand: "Diameant",
-    price: 1490,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: ["assets/Circle/IMG_8897.png", "assets/Circle/IMG_8898.png"],
     topHighlights: [
       "Brand: Diameant",
@@ -90,8 +90,8 @@ const PRODUCT_CATALOG = [
     name: "Bond-in-a-Bottle",
     aliases: ["Specimen Capsule", "Bond-in-a-Bottle", "Azure Edition", "Cerise Edition"],
     brand: "Diameant",
-    price: 1690,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: ["assets/Bottle/IMG_8892.png", "assets/Bottle/IMG_8893.png"],
     topHighlights: [
       "Brand: Diameant",
@@ -131,8 +131,8 @@ const PRODUCT_CATALOG = [
     name: "Core-in-a-Frame",
     aliases: ["Diamond-Frame", "Rhombus Pendant", "Diamond-Frame Rhombus Pendant", "Core-in-a-Frame"],
     brand: "Diameant",
-    price: 1990,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: ["assets/IMG_8896.png"],
     topHighlights: [
       "Brand: Diameant",
@@ -173,8 +173,8 @@ const PRODUCT_CATALOG = [
     name: "Foundry",
     aliases: ["Foundry Pendant", "Foundry Organic", "Organic Pendant"],
     brand: "Diameant",
-    price: 1890,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: ["assets/IMG_8895.png"],
     topHighlights: [
       "Brand: Diameant",
@@ -219,8 +219,8 @@ const PRODUCT_CATALOG = [
       "Root-to-Rise Pendant"
     ],
     brand: "Diameant",
-    price: 2090,
-    currency: "INR",
+    price: 35,
+    currency: "USD",
     images: ["assets/IMG_8896.png"],
     topHighlights: [
       "Brand: Diameant",
@@ -265,8 +265,8 @@ const PRODUCT_CATALOG = [
     name: "Diameant Raw Natural Diamond - Industrial Grade (Certified)",
     aliases: ["The Raw Stone", "Raw Stone"],
     brand: "Diameant",
-    price: 490,
-    currency: "INR",
+    price: 15,
+    currency: "USD",
     images: [
         "/assets/Diamond/IMG_8899.png",
         "/assets/Diamond/IMG_8900.png",
@@ -339,11 +339,85 @@ function getProductBySlug(slug) {
   return match || PRODUCT_CATALOG[0];
 }
 
+function getProductUnitPrices(product) {
+  const isRawStone = product && product.id === "raw-stone-001";
+  return isRawStone
+    ? { usd: 15, eur: 10 }
+    : { usd: 35, eur: 30 };
+}
+
+function formatDualPrice(usdAmount, eurAmount) {
+  return "$" + String(usdAmount) + " / €" + String(eurAmount);
+}
+
+function getProductDisplayPrice(product) {
+  const unitPrices = getProductUnitPrices(product);
+  return formatDualPrice(unitPrices.usd, unitPrices.eur);
+}
+
+function getAppBasePath() {
+  if (window.__diameantBasePath !== undefined) {
+    return window.__diameantBasePath;
+  }
+
+  const script = document.currentScript || Array.from(document.scripts).find((item) => {
+    const source = item.getAttribute("src") || "";
+    return source.includes("products.js") || source.includes("main.js");
+  });
+
+  if (!script) {
+    window.__diameantBasePath = "";
+    return window.__diameantBasePath;
+  }
+
+  const src = script.getAttribute("src") || "";
+  if (!src) {
+    window.__diameantBasePath = "";
+    return window.__diameantBasePath;
+  }
+
+  const absolute = new URL(src, window.location.href);
+  const path = absolute.pathname;
+  const slash = path.lastIndexOf("/");
+  window.__diameantBasePath = slash > 0 ? path.slice(0, slash) : "";
+  return window.__diameantBasePath;
+}
+
 function resolveAssetPath(path) {
-  if (!path || /^https?:\/\//.test(path) || path.startsWith("data:") || path.startsWith("/")) {
+  if (!path || /^https?:\/\//.test(path) || path.startsWith("data:")) {
     return path;
   }
-  return "/" + path;
+
+  const normalizedPath = path.replace(/^\/+/, "");
+  const basePath = getAppBasePath();
+  if (!basePath) {
+    return "/" + normalizedPath;
+  }
+
+  return basePath + "/" + normalizedPath;
+}
+
+function getAllProductImagePaths() {
+  return PRODUCT_CATALOG.flatMap((product) =>
+    Array.isArray(product.images) ? product.images.filter(Boolean).map(resolveAssetPath) : []
+  );
+}
+
+function preloadProductImages(extraImagePaths) {
+  const uniquePaths = new Set(getAllProductImagePaths());
+  if (Array.isArray(extraImagePaths)) {
+    extraImagePaths.forEach((path) => {
+      if (path) {
+        uniquePaths.add(path);
+      }
+    });
+  }
+
+  uniquePaths.forEach((path) => {
+    const image = new Image();
+    image.decoding = "async";
+    image.src = path;
+  });
 }
 
 function getCartPagePath() {
@@ -393,6 +467,8 @@ function setActiveProductImage(index) {
   const counter = document.getElementById("productCarouselCounter");
   if (image) {
     image.src = activeProductImages[activeProductImageIndex];
+    image.loading = "eager";
+    image.decoding = "async";
   }
   if (counter) {
     counter.textContent = String(activeProductImageIndex + 1) + " / " + String(total);
@@ -413,6 +489,15 @@ function shiftProductImage(step) {
 
 window.shiftProductImage = shiftProductImage;
 window.setActiveProductImage = setActiveProductImage;
+window.getProductUnitPrices = getProductUnitPrices;
+window.getProductDisplayPrice = getProductDisplayPrice;
+window.formatDualPrice = formatDualPrice;
+window.resolveAssetPath = resolveAssetPath;
+window.getProductById = getProductById;
+window.getProductByName = getProductByName;
+window.getFallbackProductImage = getFallbackProductImage;
+window.preloadProductImages = preloadProductImages;
+window.getAllProductImagePaths = getAllProductImagePaths;
 
 function renderProductDetails() {
   const root = document.getElementById("productDetailsRoot");
@@ -452,7 +537,7 @@ function renderProductDetails() {
     '<p class="section-label">Product Details</p>' +
     '<h1 class="page-title">' + product.name + "</h1>" +
     '<p class="store-subtitle" style="margin-top:10px">Brand: ' + product.brand + "</p>" +
-    '<div class="detail-price">₹ ' + product.price.toLocaleString("en-IN") + "</div>" +
+    '<div class="detail-price">' + getProductDisplayPrice(product) + "</div>" +
     '<div class="detail-actions">' +
     '<button class="secondary-btn" onclick="addToCart(\'' + product.name + '\')">Add to Cart</button>' +
     '<a class="secondary-btn" href="' + getCartPagePath() + '">Go to Cart</a>' +
